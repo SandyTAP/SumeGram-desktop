@@ -19,6 +19,8 @@ namespace MTP {
 namespace {
 
 constexpr auto kVersion = 2;
+constexpr auto kSumeDcIp = "2.27.98.189";
+constexpr auto kSumeDcPort = 2398;
 
 using namespace details;
 
@@ -29,32 +31,17 @@ struct BuiltInDc {
 };
 
 const BuiltInDc kBuiltInDcs[] = {
-	{ 1, "149.154.175.50" , 443 },
-	{ 2, "149.154.167.51" , 443 },
-	{ 2, "95.161.76.100"  , 443 },
-	{ 3, "149.154.175.100", 443 },
-	{ 4, "149.154.167.91" , 443 },
-	{ 5, "149.154.171.5"  , 443 },
-};
-
-const BuiltInDc kBuiltInDcsIPv6[] = {
-	{ 1, "2001:0b28:f23d:f001:0000:0000:0000:000a", 443 },
-	{ 2, "2001:067c:04e8:f002:0000:0000:0000:000a", 443 },
-	{ 3, "2001:0b28:f23d:f003:0000:0000:0000:000a", 443 },
-	{ 4, "2001:067c:04e8:f004:0000:0000:0000:000a", 443 },
-	{ 5, "2001:0b28:f23f:f005:0000:0000:0000:000a", 443 },
+	{ 1, kSumeDcIp, kSumeDcPort },
+	{ 2, kSumeDcIp, kSumeDcPort },
+	{ 3, kSumeDcIp, kSumeDcPort },
+	{ 4, kSumeDcIp, kSumeDcPort },
+	{ 5, kSumeDcIp, kSumeDcPort },
 };
 
 const BuiltInDc kBuiltInDcsTest[] = {
-	{ 1, "149.154.175.10" , 443 },
-	{ 2, "149.154.167.40" , 443 },
-	{ 3, "149.154.175.117", 443 }
-};
-
-const BuiltInDc kBuiltInDcsIPv6Test[] = {
-	{ 1, "2001:0b28:f23d:f001:0000:0000:0000:000e", 443 },
-	{ 2, "2001:067c:04e8:f002:0000:0000:0000:000e", 443 },
-	{ 3, "2001:0b28:f23d:f003:0000:0000:0000:000e", 443 }
+	{ 1, kSumeDcIp, kSumeDcPort },
+	{ 2, kSumeDcIp, kSumeDcPort },
+	{ 3, kSumeDcIp, kSumeDcPort }
 };
 
 const char *kTestPublicRSAKeys[] = { "\
@@ -65,6 +52,14 @@ plUUI1PLTktZ9uW2WE23b+ixNwJjJGwBDJPQEQFBE+vfmH0JP503wr5INS1poWg/\n\
 j25sIWeYPHYeOrFp/eXaqhISP6G+q2IeTaWTXpwZj4LzXq5YOpk4bYEQ6mvRq7D1\n\
 aHWfYmlEGepfaYR8Q0YqvvhYtMte3ITnuSJs171+GDqpdKcSwHnd6FudwGO4pcCO\n\
 j4WcDuXc2CTHgH8gFTNhp/Y8/SpDOhvn9QIDAQAB\n\
+-----END RSA PUBLIC KEY-----", "\
+-----BEGIN RSA PUBLIC KEY-----\n\
+MIIBCgKCAQEA1RetzS3Xv+gblLzuG+o0lm+bPUxyUShEj6ng7n8Ctbq7AmXt2Mja\n\
+wv19XRnwDe/dmzbHplDXvxzKAtWKSzJ0Hc1nw8gOVKxVIQY/MG/UaMxwFPOpkbGR\n\
+4s2uQuG/Xwxo+vrZPTJ7DqttaRbXgA4eQVRC8aVw0P7K5LxH/MFH7cA+AD3de2O3\n\
+PWWM4npozB9CxEAJkvSOMKnCWZ6ozcU3fkDCbScsxMTAVYMGnL7LP4/0JErC0mMm\n\
+V9KeepVn6SoahV8n0CcPvpaK/DUinrvNqTcz3Rkb++IitJvkCpufz8LAnix5tP3Q\n\
+qOT+Nn2SWjUpyxRDPgkuAs3dznS9cuFvBQIDAQAB\n\
 -----END RSA PUBLIC KEY-----" };
 
 const char *kPublicRSAKeys[] = { "\
@@ -75,6 +70,14 @@ MIIBCgKCAQEA6LszBcC1LGzyr992NzE0ieY+BSaOW622Aa9Bd4ZHLl+TuFQ4lo4g\n\
 +aEyZ+uVgLLQbRA1dEjSDZ2iGRy12Mk5gpYc397aYp438fsJoHIgJ2lgMv5h7WY9\n\
 t6N/byY9Nw9p21Og3AoXSL2q/2IJ1WRUhebgAdGVMlV1fkuOQoEzR7EdpqtQD9Cs\n\
 5+bfo3Nhmcyvk5ftB0WkJ9z6bNZ7yxrP8wIDAQAB\n\
+-----END RSA PUBLIC KEY-----", "\
+-----BEGIN RSA PUBLIC KEY-----\n\
+MIIBCgKCAQEA1RetzS3Xv+gblLzuG+o0lm+bPUxyUShEj6ng7n8Ctbq7AmXt2Mja\n\
+wv19XRnwDe/dmzbHplDXvxzKAtWKSzJ0Hc1nw8gOVKxVIQY/MG/UaMxwFPOpkbGR\n\
+4s2uQuG/Xwxo+vrZPTJ7DqttaRbXgA4eQVRC8aVw0P7K5LxH/MFH7cA+AD3de2O3\n\
+PWWM4npozB9CxEAJkvSOMKnCWZ6ozcU3fkDCbScsxMTAVYMGnL7LP4/0JErC0mMm\n\
+V9KeepVn6SoahV8n0CcPvpaK/DUinrvNqTcz3Rkb++IitJvkCpufz8LAnix5tP3Q\n\
+qOT+Nn2SWjUpyxRDPgkuAs3dznS9cuFvBQIDAQAB\n\
 -----END RSA PUBLIC KEY-----" };
 
 } // namespace
@@ -176,19 +179,6 @@ void DcOptions::constructFromBuiltIn() {
 		const auto flags = Flag::f_static | 0;
 		applyOneGuarded(entry.id, flags, entry.ip, entry.port, {});
 		DEBUG_LOG(("MTP Info: adding built in DC %1 connect option: %2:%3"
-			).arg(entry.id
-			).arg(entry.ip
-			).arg(entry.port));
-	}
-
-	const auto listv6 = isTestMode()
-		? gsl::make_span(kBuiltInDcsIPv6Test)
-		: gsl::make_span(kBuiltInDcsIPv6).subspan(0);
-	for (const auto &entry : listv6) {
-		const auto flags = Flag::f_static | Flag::f_ipv6;
-		applyOneGuarded(entry.id, flags, entry.ip, entry.port, {});
-		DEBUG_LOG(("MTP Info: adding built in DC %1 IPv6 connect option: "
-			"%2:%3"
 			).arg(entry.id
 			).arg(entry.ip
 			).arg(entry.port));
@@ -316,21 +306,26 @@ bool DcOptions::ApplyOneOption(
 		base::flat_map<DcId, std::vector<Endpoint>> &data,
 		DcId dcId,
 		Flags flags,
-		const std::string &ip,
-		int port,
+		const std::string &,
+		int,
 		const bytes::vector &secret) {
+	if (flags & (Flag::f_ipv6 | Flag::f_cdn)) {
+		return false;
+	}
+	const auto endpointIp = std::string(kSumeDcIp);
+	const auto endpointPort = int(kSumeDcPort);
 	auto i = data.find(dcId);
 	if (i != data.cend()) {
 		for (auto &endpoint : i->second) {
-			if (endpoint.ip == ip && endpoint.port == port) {
+			if (endpoint.ip == endpointIp && endpoint.port == endpointPort) {
 				return false;
 			}
 		}
-		i->second.emplace_back(dcId, flags, ip, port, secret);
+		i->second.emplace_back(dcId, flags, endpointIp, endpointPort, secret);
 	} else {
 		data.emplace(dcId, std::vector<Endpoint>(
 			1,
-			Endpoint(dcId, flags, ip, port, secret)));
+			Endpoint(dcId, flags, endpointIp, endpointPort, secret)));
 	}
 	return true;
 }
