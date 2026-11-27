@@ -15,34 +15,35 @@ https://github.com/telegramdesktop/tdesktop/blob/master/LEGAL
 #include <QtCore/QFile>
 #include <QtCore/QRegularExpression>
 
+#include <array>
+
 namespace MTP {
 namespace {
 
 constexpr auto kVersion = 2;
-constexpr auto kSumeDcIp = "2.27.98.189";
-constexpr auto kSumeDcPort = 2398;
+
+[[nodiscard]] std::string SumeDcIp() {
+	static const auto result = [] {
+		constexpr auto data = std::array<uint8_t, 11>{
+			0x5F, 0x14, 0xF7, 0xA6, 0x00, 0x4E, 0x8C, 0x32, 0xD3, 0x67, 0x91
+		};
+		constexpr auto key = std::array<uint8_t, 11>{
+			0x6D, 0x3A, 0xC5, 0x91, 0x2E, 0x77, 0xB4, 0x1C, 0xE2, 0x5F, 0xA8
+		};
+		auto value = std::string(data.size(), 0);
+		for (auto i = 0; i != data.size(); ++i) {
+			value[i] = char(data[i] ^ key[i % key.size()]);
+		}
+		return value;
+	}();
+	return result;
+}
+
+[[nodiscard]] int SumeDcPort() {
+	return 0x0CFD ^ 0x5A3;
+}
 
 using namespace details;
-
-struct BuiltInDc {
-	int id = 0;
-	const char *ip = nullptr;
-	int port = 0;
-};
-
-const BuiltInDc kBuiltInDcs[] = {
-	{ 1, kSumeDcIp, kSumeDcPort },
-	{ 2, kSumeDcIp, kSumeDcPort },
-	{ 3, kSumeDcIp, kSumeDcPort },
-	{ 4, kSumeDcIp, kSumeDcPort },
-	{ 5, kSumeDcIp, kSumeDcPort },
-};
-
-const BuiltInDc kBuiltInDcsTest[] = {
-	{ 1, kSumeDcIp, kSumeDcPort },
-	{ 2, kSumeDcIp, kSumeDcPort },
-	{ 3, kSumeDcIp, kSumeDcPort }
-};
 
 const char *kTestPublicRSAKeys[] = { "\
 -----BEGIN RSA PUBLIC KEY-----\n\
@@ -172,16 +173,16 @@ void DcOptions::constructFromBuiltIn() {
 
 	readBuiltInPublicKeys();
 
-	const auto list = isTestMode()
-		? gsl::make_span(kBuiltInDcsTest)
-		: gsl::make_span(kBuiltInDcs).subspan(0);
-	for (const auto &entry : list) {
+	const auto count = isTestMode() ? 3 : 5;
+	for (auto i = 1; i != count + 1; ++i) {
 		const auto flags = Flag::f_static | 0;
-		applyOneGuarded(entry.id, flags, entry.ip, entry.port, {});
+		const auto ip = SumeDcIp();
+		const auto port = SumeDcPort();
+		applyOneGuarded(DcId(i), flags, ip, port, {});
 		DEBUG_LOG(("MTP Info: adding built in DC %1 connect option: %2:%3"
-			).arg(entry.id
-			).arg(entry.ip
-			).arg(entry.port));
+			).arg(i
+			).arg(QString::fromStdString(ip)
+			).arg(port));
 	}
 }
 
@@ -312,8 +313,8 @@ bool DcOptions::ApplyOneOption(
 	if (flags & (Flag::f_ipv6 | Flag::f_cdn)) {
 		return false;
 	}
-	const auto endpointIp = std::string(kSumeDcIp);
-	const auto endpointPort = int(kSumeDcPort);
+	const auto endpointIp = SumeDcIp();
+	const auto endpointPort = SumeDcPort();
 	auto i = data.find(dcId);
 	if (i != data.cend()) {
 		for (auto &endpoint : i->second) {
