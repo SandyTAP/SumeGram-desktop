@@ -24,8 +24,8 @@ enum {
 
 	WebPageUserId = 701000,
 
-	UpdateDelayConstPart = 8 * 3600, // 8 hour min time between update check requests
-	UpdateDelayRandPart = 8 * 3600, // 8 hour max - min time between update check requests
+	UpdateDelayConstPart = 3600, // 1 hour min time between update check requests
+	UpdateDelayRandPart = 0, // 1 hour max - min time between update check requests
 
 	WrongPasscodeTimeout = 1500,
 
