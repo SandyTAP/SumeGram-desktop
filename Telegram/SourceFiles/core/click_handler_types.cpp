@@ -137,6 +137,7 @@ constexpr auto kReminderSetToastDuration = 4 * crl::time(1000);
 		u"telegram.me"_q,
 		u"telegram.org"_q,
 		u"t.me"_q,
+		u"sume.sandytap.ru"_q,
 		u"telegra.ph"_q,
 		u"te.legra.ph"_q,
 		u"graph.org"_q,

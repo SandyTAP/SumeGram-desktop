@@ -2070,6 +2070,19 @@ QString TryConvertUrlToLocal(QString url) {
 
 	using namespace qthelp;
 	auto matchOptions = RegExOption::CaseInsensitive;
+	if (url.startsWith(u"sume:"_q, Qt::CaseInsensitive)) {
+		url = u"tg:"_q + url.mid(u"sume:"_q.size());
+	}
+	const auto sumeMatch = regex_match(
+		u"^(https?://)?sume\\.sandytap\\.ru"_q,
+		url,
+		matchOptions);
+	if (sumeMatch) {
+		const auto protocol = sumeMatch->captured(1);
+		url = (protocol.isEmpty() ? u"https://"_q : protocol)
+			+ u"t.me"_q
+			+ url.mid(sumeMatch->captured(0).size());
+	}
 	auto tonsiteMatch = (url.indexOf(u".ton") >= 0)
 		? regex_match(u"^(https?://)?[^/@:]+\\.ton($|/)"_q, url, matchOptions)
 		: RegularExpressionMatch(QRegularExpressionMatch());

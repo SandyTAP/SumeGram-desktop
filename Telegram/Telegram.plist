@@ -38,6 +38,7 @@
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>tg</string>
+				<string>sume</string>
 				<string>tonsite</string>
 				<string>ton</string>
 			</array>
