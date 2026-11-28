@@ -44,7 +44,7 @@ Authorizations::Entry ParseEntry(const MTPDauthorization &data) {
 		|| isTest;
 
 	const auto appName = isDesktop
-		? (AppName + u"%1"_q).arg(isTest ? " (GitHub)" : QString())
+		? (AppName.utf16() + u"%1"_q).arg(isTest ? " (GitHub)" : QString())
 		: qs(data.vapp_name());// + u" for "_q + qs(d.vplatform());
 	const auto appVer = [&] {
 		const auto version = qs(data.vapp_version());

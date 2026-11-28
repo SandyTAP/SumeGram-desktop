@@ -25,7 +25,7 @@ StartWidget::StartWidget(
 	not_null<Data*> data)
 : Step(parent, account, data, true) {
 	setMouseTracking(true);
-	setTitleText(rpl::single(AppName));
+	setTitleText(rpl::single(AppName.utf16()));
 	setDescriptionText(tr::lng_intro_about());
 	show();
 }

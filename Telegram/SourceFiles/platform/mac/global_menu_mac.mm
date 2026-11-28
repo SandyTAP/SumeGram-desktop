@@ -167,7 +167,7 @@ void SendKeySequence(
 		objectForInfoDictionaryKey:@"CFBundleName"];
 	return [name isKindOfClass:[NSString class]]
 		? QString::fromNSString(name)
-		: AppName;
+		: AppName.utf16();
 }
 
 void ForceDisabled(QAction *action, bool disabled) {
@@ -673,7 +673,7 @@ void Manager::buildWindowMenu(QMenu *window) {
 }
 
 void Manager::buildMenu() {
-	buildAppleMenu(_menuBar->addMenu(AppName));
+	buildAppleMenu(_menuBar->addMenu(AppName.utf16()));
 	_file = _menuBar->addMenu(u"File"_q);
 	buildFileMenu(_file);
 	_edit = _menuBar->addMenu(u"Edit"_q);
